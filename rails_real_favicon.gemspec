@@ -19,5 +19,5 @@ Gem::Specification.new do |s|
 
   s.add_dependency "rails"
   s.add_dependency "json", ">= 1.7", "< 3"
-  s.add_dependency "rubyzip", "~> 2"
+  s.add_dependency "rubyzip", ">= 3.4.0", "< 4"
 end
