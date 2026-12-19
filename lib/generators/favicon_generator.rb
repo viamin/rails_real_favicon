@@ -89,11 +89,14 @@ class FaviconGenerator < Rails::Generators::Base
   end
 
   def extract_zip(zip_path, output_dir)
+    destination = File.expand_path(output_dir)
     Zip::File.open zip_path do |zip_file|
-      zip_file.each do |f|
-        f_path=File.join  output_dir, f.name
-        FileUtils.mkdir_p  File.dirname(f_path)
-        zip_file.extract(f, f_path) unless File.exist? f_path
+      zip_file.each do |entry|
+        path = File.expand_path(entry.name, destination)
+        next unless path.start_with?(destination + File::SEPARATOR)
+
+        FileUtils.mkdir_p(File.dirname(path))
+        zip_file.extract(entry, destination_directory: destination) unless File.exist?(path)
       end
     end
   end
