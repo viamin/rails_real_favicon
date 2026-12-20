@@ -23,9 +23,13 @@ class WebAppManifestInitializerTest < ActiveSupport::TestCase
     application = Object.new
     application.define_singleton_method(:config) { configuration }
 
-    Rails.stub(:application, application) do
+    original_application = Rails.application
+    Rails.application = application
+    begin
       # Any exception raised while loading the initializer fails this test.
       load INITIALIZER
+    ensure
+      Rails.application = original_application
     end
   end
 end

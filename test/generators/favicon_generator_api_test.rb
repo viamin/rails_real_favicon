@@ -65,9 +65,17 @@ class FaviconGeneratorApiTest < ActiveSupport::TestCase
     http = Object.new
     http.define_singleton_method(:request, &handler)
 
-    Net::HTTP.stub(:start, ->(*_args, **_options, &start_block) { start_block.call(http) }) do
+    with_stubbed_method(Net::HTTP, :start, ->(*_args, **_options, &start_block) { start_block.call(http) }) do
       block.call
     end
+  end
+
+  def with_stubbed_method(object, method, replacement)
+    original = object.method(method)
+    object.define_singleton_method(method, &replacement)
+    yield
+  ensure
+    object.define_singleton_method(method, original)
   end
 
   def http_response(klass, code, message, body)
