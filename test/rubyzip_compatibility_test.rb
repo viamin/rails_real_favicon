@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'test_helper'
 require 'generators/favicon_generator'
 
@@ -7,10 +9,10 @@ class RubyzipCompatibilityTest < ActiveSupport::TestCase
     requirement = specification.dependencies.find { |dependency| dependency.name == 'rubyzip' }.requirement
 
     %w[1.3.0 2.4.1 3.3.9 4.0.0].each do |version|
-      refute requirement.satisfied_by?(Gem::Version.new(version)), version
+      assert_not requirement.satisfied_by?(Gem::Version.new(version)), "rubyzip #{version} must not be allowed"
     end
     %w[3.4.0 3.7.1].each do |version|
-      assert requirement.satisfied_by?(Gem::Version.new(version)), version
+      assert requirement.satisfied_by?(Gem::Version.new(version)), "rubyzip #{version} must be allowed"
     end
   end
 
