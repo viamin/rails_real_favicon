@@ -78,10 +78,10 @@ class FaviconGenerator < Rails::Generators::Base
   end
 
   def download_package(package_url, output_dir)
-    file = Tempfile.new('fav_package')
-    file.close
-    download_file package_url, file.path
-    extract_zip file.path(), output_dir
+    Tempfile.create('fav_package') do |file|
+      download_file package_url, file.path
+      extract_zip file.path, output_dir
+    end
   end
 
   def download_file(url, local_path)
