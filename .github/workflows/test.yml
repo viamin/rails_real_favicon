@@ -1,0 +1,30 @@
+name: Tests
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        # Both ends of the supported range: the first patched release and the
+        # newest 3.x the gemspec allows.
+        rubyzip: ['3.4.0', '3.7.1']
+    env:
+      BUNDLE_GEMFILE: ci/Gemfile
+      RUBYZIP_VERSION: ${{ matrix.rubyzip }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.4.13'
+          bundler: '2.7.2'
+          bundler-cache: true
+      - name: Lint
+        run: bundle exec rubocop
+      - name: Generator and dependency compatibility
+        run: bundle exec rake

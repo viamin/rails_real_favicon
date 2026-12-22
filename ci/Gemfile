@@ -1,0 +1,12 @@
+# frozen_string_literal: true
+
+source 'https://rubygems.org'
+gemspec path: '..'
+gem 'minitest', '~> 5.25'
+gem 'rails', '= 8.1.4.1'
+gem 'rubocop', '~> 1.93'
+gem 'rubocop-minitest', '~> 0.41'
+gem 'rubocop-rails', '~> 2.38'
+# The gemspec allows rubyzip >= 3.4.0, < 4: CI exercises both ends of that
+# range, so the version is provided by the workflow matrix.
+gem 'rubyzip', ENV.fetch('RUBYZIP_VERSION', '3.4.0')

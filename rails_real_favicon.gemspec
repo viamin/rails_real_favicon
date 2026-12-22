@@ -1,4 +1,6 @@
-$:.push File.expand_path("../lib", __FILE__)
+# frozen_string_literal: true
+
+$LOAD_PATH.push File.expand_path("lib", __dir__)
 
 # Maintain your gem's version:
 require "rails_real_favicon/version"
@@ -15,10 +17,12 @@ Gem::Specification.new do |s|
   s.license     = "MIT"
 
   s.files = Dir["{app,config,db,lib}/**/*", "MIT-LICENSE", "Rakefile", "README.rdoc"]
-  s.test_files = Dir["test/**/*"]
 
-  s.add_dependency "rails", ">= 3.1"
-  s.add_dependency "rest-client", "~> 2.0"
+  s.metadata = { "rubygems_mfa_required" => "true" }
+
+  s.required_ruby_version = ">= 3.0"
+
   s.add_dependency "json", ">= 1.7", "< 3"
-  s.add_dependency "rubyzip", "~> 1"
+  s.add_dependency "rails"
+  s.add_dependency "rubyzip", ">= 3.4.0", "< 4"
 end

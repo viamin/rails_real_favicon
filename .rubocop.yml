@@ -1,0 +1,47 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-rails
+
+AllCops:
+  NewCops: enable
+  TargetRubyVersion: 3.0
+  Exclude:
+    # The legacy Rails 5 dummy app is vendored from the upstream repository
+    # and is not part of the gem itself.
+    - 'test/dummy/**/*'
+    # Vendored from the upstream repository and kept unchanged.
+    - 'test/lib/generators/favicon_generator_test.rb'
+    - 'vendor/**/*'
+    - 'tmp/**/*'
+    - 'node_modules/**/*'
+
+# The sources of this gem mix single and double quotes: normalizing them
+# would bury the functional changes.
+Style/StringLiterals:
+  Enabled: false
+
+# The arguments of a call are indented, as in the upstream sources.
+Layout/ArgumentAlignment:
+  EnforcedStyle: with_fixed_indentation
+
+# The upstream sources of this gem use CRLF line endings.
+Layout/EndOfLine:
+  EnforcedStyle: native
+  Exclude:
+    - 'lib/generators/favicon_generator.rb'
+    - 'test/lib/generators/favicon_generator_test.rb'
+
+# The generator keeps the API client and the file generation in a single
+# class, as they are only used together.
+Metrics/ClassLength:
+  Max: 120
+
+Metrics/MethodLength:
+  Max: 15
+
+Metrics/AbcSize:
+  Max: 20
+
+Metrics/BlockLength:
+  Exclude:
+    - 'test/**/*'
